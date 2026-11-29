@@ -19,20 +19,22 @@ AlphaEmu - системный эмулятор AlphaServer ES40 (процесс�
 Пример вывода `--version` (сборка для x86-64):
 
 ```
-AlphaEmu 1.00.56 (X01-00ECO56), DEC Alpha EV6 / AlphaServer ES40 emulator
+AlphaEmu 1.01.04 (X.01-01ECO04), DEC Alpha EV6 / AlphaServer ES40 emulator
 Built for x86-64, guest code translator yes, DEC SRM console not included
 53C810 SCSI adapter (tape, scsi.disk*) not included
 ```
 
 Что моделируется:
 
-* 1-4 процессора (vCPU), память гостя до 32 ГБ (`memory.bits` 26..35);
+* 1-4 процессора (vCPU; у модели GS80 до 8), память гостя до 32 ГБ (`memory.bits` 26..35);
 * модель AlphaServer GS80 (Wildfire, `system.model = gs80`): до 8 vCPU в
   двух QBB, память поровну по QBB, RAD в OpenVMS (RAD_SUPPORT 207);
   системный диск - только на ISP1040;
 * диски на IDE (`DQA0:`, `DQB0:`) и на SCSI-адаптере QLogic ISP1040
   (`DKA0:`; с `isp.tcq = 1` - очередь команд с тегами и Fast Path DKDRIVER),
-  образы - файлы хоста; образ компакт-диска OpenVMS - как IDE-диск;
+  образы - файлы хоста; диски SCSI могут быть и блочными устройствами хоста
+  (с 1.01.04, в том числе со сквозной передачей SCSI-команд SG_IO); образ компакт-диска OpenVMS - как IDE-диск;
+* адаптер Fibre Channel QLogic ISP2312 (`FGA0:`, диски `$1$DGA`*n*`:`, с 1.01.04);
 * сеть: DE500-BA (до четырёх адаптеров, `EWA0:`-`EWD0:`), Intel 82540EM
   (`EIA0:`, jumbo-кадры), DEGXA-TA (Broadcom 5703); все - на TAP-устройствах
   хоста (у DE500 запись в TAP может идти в своём потоке, `net.tx_thread = 1`);
@@ -129,7 +131,8 @@ isp.disk0        = /srv/alphaemu/vmssys.img # системный диск, DKA0:
 # disk.dqa0      = /srv/alphaemu/AXPVMS83.raw  # образ CD, "boot dqa0"
 # net.tap        = tap0                     # DE500-BA, EWA0:
 console.nvram    = /srv/alphaemu/console.nvram
-jit.enable       = 1                        # только x86-64
+jit.enable       = 1                        # x86-64 и aarch64
+jit.link         = 1
 ```
 
 ### Чего в комплекте нет
@@ -144,8 +147,8 @@ OpenVMS и на слойные продукты. Ничего из этого н
 * Проверена только OpenVMS Alpha V8.3; другие системы не проверялись.
 * Нет видеокарты, клавиатуры и мыши, дискеты, USB, ATAPI CD-ROM; DECwindows
   работает на X-сервере хоста.
-* Не более четырёх процессоров; контрольная точка восстанавливается только
-  той же сборкой эмулятора с тем же числом CPU и объёмом памяти и не содержит
+* Не более четырёх процессоров (у GS80 - восьми); контрольная точка восстанавливается только
+  сборкой эмулятора с той же раскладкой контрольной точки (иначе - сообщение `CKPTLAY`), с тем же числом CPU и объёмом памяти и не содержит
   данных дисков.
 * aarch64: скорость зависит от процессора хоста; JIT здесь новый (с 1.00.53),
   проверен на 1, 2 и 4 vCPU (Neoverse-N1, Cortex-A72).
@@ -202,22 +205,25 @@ is freeware for non-commercial use; commercial licence separately (see "Licence"
 Sample `--version` output (x86-64 build):
 
 ```
-AlphaEmu 1.00.56 (X01-00ECO56), DEC Alpha EV6 / AlphaServer ES40 emulator
+AlphaEmu 1.01.04 (X.01-01ECO04), DEC Alpha EV6 / AlphaServer ES40 emulator
 Built for x86-64, guest code translator yes, DEC SRM console not included
 53C810 SCSI adapter (tape, scsi.disk*) not included
 ```
 
 What is modelled:
 
-* 1 to 4 processors (vCPUs), guest memory up to 32 GB (`memory.bits`
+* 1 to 4 processors (vCPUs; up to 8 on the GS80 model), guest memory up to 32 GB (`memory.bits`
   26..35);
 * an AlphaServer GS80 model (Wildfire, `system.model = gs80`): up to 8 vCPUs
   in two QBBs, the memory split over the QBBs, RADs in OpenVMS
   (RAD_SUPPORT 207); the system disk on the ISP1040 only;
 * disks on IDE (`DQA0:`, `DQB0:`) and on the QLogic ISP1040 SCSI adapter
   (`DKA0:`; with `isp.tcq = 1` tagged command queuing and DKDRIVER's Fast
-  Path); the images are host files; the OpenVMS CD image is used as an
+  Path); the images are host files; the SCSI disks may also be host block
+  devices (since 1.01.04, SCSI pass-through by SG_IO included); the OpenVMS CD image is used as an
   IDE disk;
+* a QLogic ISP2312 Fibre Channel adapter (`FGA0:`, disks `$1$DGA`*n*`:`,
+  since 1.01.04);
 * network: DE500-BA (up to four adapters, `EWA0:` to `EWD0:`), Intel 82540EM
   (`EIA0:`, jumbo frames), DEGXA-TA (Broadcom 5703); all on host TAP devices
   (the DE500 can write to its TAP in a thread of its own, `net.tx_thread = 1`);
@@ -317,8 +323,8 @@ layered products you use. None of it is provided.
 * Only OpenVMS Alpha V8.3 is verified; other systems are not.
 * No graphics card, keyboard, mouse, floppy, USB or ATAPI CD-ROM; DECwindows
   runs on an X server of the host.
-* At most four CPUs; a checkpoint is restored only by the same build with the
-  same CPU count and memory, and holds no disk contents.
+* At most four CPUs (eight on the GS80); a checkpoint is restored only by a build
+  with the same checkpoint layout (otherwise the message `CKPTLAY`), with the same CPU count and memory, and holds no disk contents.
 * aarch64: the speed depends on the host processor; the JIT is new there
   (since 1.00.53), checked on 1, 2 and 4 vCPUs (Neoverse-N1, Cortex-A72).
 * The own console boots, sets and shows its variables and lists devices; it
