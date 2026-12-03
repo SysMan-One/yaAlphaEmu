@@ -19,7 +19,7 @@ AlphaEmu - системный эмулятор AlphaServer ES40 (процесс�
 Пример вывода `--version` (сборка для x86-64):
 
 ```
-AlphaEmu 1.01.04 (X.01-01ECO04), DEC Alpha EV6 / AlphaServer ES40 emulator
+AlphaEmu 1.01.07 (X.01-01ECO07), DEC Alpha EV6 / AlphaServer ES40 emulator
 Built for x86-64, guest code translator yes, DEC SRM console not included
 53C810 SCSI adapter (tape, scsi.disk*) not included
 ```
@@ -34,7 +34,8 @@ Built for x86-64, guest code translator yes, DEC SRM console not included
   (`DKA0:`; с `isp.tcq = 1` - очередь команд с тегами и Fast Path DKDRIVER),
   образы - файлы хоста; диски SCSI могут быть и блочными устройствами хоста
   (с 1.01.04, в том числе со сквозной передачей SCSI-команд SG_IO); образ компакт-диска OpenVMS - как IDE-диск;
-* адаптер Fibre Channel QLogic ISP2312 (`FGA0:`, диски `$1$DGA`*n*`:`, с 1.01.04);
+* адаптер Fibre Channel QLogic ISP2312 (`FGA0:`, диски `$1$DGA`*n*`:`, с 1.01.04;
+  с 1.01.07 - два пути к одному диску и отказы порта и канала по расписанию);
 * сеть: DE500-BA (до четырёх адаптеров, `EWA0:`-`EWD0:`), Intel 82540EM
   (`EIA0:`, jumbo-кадры), DEGXA-TA (Broadcom 5703); все - на TAP-устройствах
   хоста (у DE500 запись в TAP может идти в своём потоке, `net.tx_thread = 1`);
@@ -207,7 +208,7 @@ is freeware for non-commercial use; commercial licence separately (see "Licence"
 Sample `--version` output (x86-64 build):
 
 ```
-AlphaEmu 1.01.04 (X.01-01ECO04), DEC Alpha EV6 / AlphaServer ES40 emulator
+AlphaEmu 1.01.07 (X.01-01ECO07), DEC Alpha EV6 / AlphaServer ES40 emulator
 Built for x86-64, guest code translator yes, DEC SRM console not included
 53C810 SCSI adapter (tape, scsi.disk*) not included
 ```
@@ -225,7 +226,8 @@ What is modelled:
   devices (since 1.01.04, SCSI pass-through by SG_IO included); the OpenVMS CD image is used as an
   IDE disk;
 * a QLogic ISP2312 Fibre Channel adapter (`FGA0:`, disks `$1$DGA`*n*`:`,
-  since 1.01.04);
+  since 1.01.04; since 1.01.07 two paths to one disk and scheduled port and
+  link faults);
 * network: DE500-BA (up to four adapters, `EWA0:` to `EWD0:`), Intel 82540EM
   (`EIA0:`, jumbo frames), DEGXA-TA (Broadcom 5703); all on host TAP devices
   (the DE500 can write to its TAP in a thread of its own, `net.tx_thread = 1`);
