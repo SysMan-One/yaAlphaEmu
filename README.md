@@ -1,4 +1,4 @@
-# yaAlphaEmu - AlphaEmu, эмулятор AlphaServer ES40 / AlphaServer ES40 emulator
+# yaAlphaEmu - AlphaEmu, эмулятор AlphaServer ES40/GS80 / AlphaServer ES40/GS80 emulator
 
 [![kits](https://github.com/SysMan-One/yaAlphaEmu/actions/workflows/kits.yml/badge.svg)](https://github.com/SysMan-One/yaAlphaEmu/actions/workflows/kits.yml)
 
