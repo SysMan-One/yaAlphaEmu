@@ -184,6 +184,8 @@ DEC, Alpha, AlphaServer, OpenVMS и другие названия - товарн
 
 | Проект | Что это | Состояние | URL |
 |---|---|---|---|
+| IA64Emu | эмулятор HP Integrity (Itanium 2) для OpenVMS I64 V8.4; узлы AlphaEmu и IA64Emu работают в одном VMScluster | готов, двоичные комплекты | https://github.com/SysMan-One/yaIA64Emu |
+| MSCP-Hub | MSCP-сервер дисков на Linux для узлов OpenVMS: диски кластера и загрузка сателлитов AlphaEmu (MOP) | готов, исходники GPL v3 | https://github.com/SysMan-One/MSCP-Hub |
 | yaVTERM | шифрованный терминал и передача файлов для OpenVMS | готов | https://gitlab.com/SysMan-One/yavterm |
 | yaDCX | сборщик комплектов (kits) для OpenVMS, выпуск X-02-00ECO01 | готов | https://github.com/SysMan-One/yaDCX |
 | yaDX | DX, полноэкранный файловый менеджер для OpenVMS; комплекты в выпусках | готов | https://github.com/SysMan-One/yaDX |
@@ -357,7 +359,11 @@ owners; see `NOTICES.txt`. AlphaEmu is not affiliated with them.
 
 ### Companion projects
 
-See the table "Сопутствующие проекты / Companion projects" above: yaVTERM
+See the table "Сопутствующие проекты / Companion projects" above: IA64Emu
+(an HP Integrity (Itanium 2) emulator for OpenVMS I64 V8.4; AlphaEmu and
+IA64Emu nodes work in one VMScluster) - ready, binary kits; MSCP-Hub (an MSCP
+disk server on Linux for OpenVMS nodes: the cluster's disks and the boot of
+AlphaEmu satellites by MOP) - ready, GPL v3 sources; yaVTERM
 (encrypted terminal and file transfer for OpenVMS) - ready; yaDCX (OpenVMS
 kit builder, X-02-00ECO01) - ready; yaDX (the DX file manager for OpenVMS and
 its kits) - ready.
