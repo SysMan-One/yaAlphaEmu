@@ -19,7 +19,7 @@ AlphaEmu - системный эмулятор AlphaServer ES40 (процесс�
 Пример вывода `--version` (сборка для x86-64):
 
 ```
-AlphaEmu 1.01.07 (X.01-01ECO07), DEC Alpha EV6 / AlphaServer ES40 emulator
+AlphaEmu 1.01.08 (X.01-01ECO08), DEC Alpha EV6 / AlphaServer ES40 emulator
 Built for x86-64, guest code translator yes, DEC SRM console not included
 53C810 SCSI adapter (tape, scsi.disk*) not included
 ```
@@ -50,7 +50,10 @@ Built for x86-64, guest code translator yes, DEC SRM console not included
 контрольная сумма `alphaemu-<ver>-<arch>.tar.gz.sha256` и подпись
 `alphaemu-<ver>-<arch>.tar.gz.minisig`. Архитектуры:
 
-* `x86_64` - статический двоичный файл, с транслятором гостевого кода (JIT);
+* `x86_64` - статический двоичный файл, с транслятором гостевого кода (JIT;
+  с 1.01.08 - плотная раскладка оттранслированного кода, `jit.dense`:
+  компиляция HP C в госте занимает примерно на 18% меньше времени на одном
+  vCPU с `jit.link = 1`);
 * `aarch64` - статический двоичный файл, с транслятором гостевого кода (JIT,
   с версии 1.00.53).
 
@@ -208,7 +211,7 @@ is freeware for non-commercial use; commercial licence separately (see "Licence"
 Sample `--version` output (x86-64 build):
 
 ```
-AlphaEmu 1.01.07 (X.01-01ECO07), DEC Alpha EV6 / AlphaServer ES40 emulator
+AlphaEmu 1.01.08 (X.01-01ECO08), DEC Alpha EV6 / AlphaServer ES40 emulator
 Built for x86-64, guest code translator yes, DEC SRM console not included
 53C810 SCSI adapter (tape, scsi.disk*) not included
 ```
@@ -242,7 +245,9 @@ For each architecture there is an archive `alphaemu-<ver>-<arch>.tar.gz`, its
 checksum `alphaemu-<ver>-<arch>.tar.gz.sha256` and its signature
 `alphaemu-<ver>-<arch>.tar.gz.minisig`. The architectures:
 
-* `x86_64` - a static binary with the guest code translator (JIT);
+* `x86_64` - a static binary with the guest code translator (JIT; since
+  1.01.08 with denser translated code, `jit.dense`: an HP C compilation in
+  the guest takes about 18% less time on one vCPU with `jit.link = 1`);
 * `aarch64` - a static binary with the guest code translator (JIT, since 1.00.53).
 
 Inside the archive:
